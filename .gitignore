@@ -1,0 +1,41 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Data files (keep raw generated and big parquets tracked by pipeline or git lfs)
+data/raw/*.csv
+data/interim/*.parquet
+data/processed/*.parquet
+data/modeling/*.parquet
+*.db
+*.sqlite
+*.sqlite3
+
+# Trained models and serialized pipelines
+models/*.joblib
+models/*.pkl
+!models/.gitkeep
+
+# Logs and system
+logs/*.log
+!logs/.gitkeep
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# local / secret
+/data/
+*.parquet
+*.db

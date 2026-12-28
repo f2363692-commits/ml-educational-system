@@ -1,0 +1,155 @@
+# =============================================================================
+# EDUCATIONAL SYSTEM - RAW FEATURE QUARANTINE REGISTRY
+# =============================================================================
+# Version: 1.0.0
+# Phase Established: Phase 4B Final Feature-Boundary Freeze
+# Authority: Scientific Data Architecture & Governance Protocol
+#
+# PURPOSE:
+# This registry explicitly quarantines all preliminary, synthetic baseline,
+# or macro-rollup columns present in Phase 4B raw data tables from being
+# prematurely ingested into student-level machine learning feature stores
+# (Phases 5, 6, 7, 8, 9) or cited as authoritative institutional evaluations.
+#
+# MANDATORY ENFORCEMENT RULES:
+# 1. FORBIDDEN AS STUDENT ML PREDICTORS:
+#    None of these columns may enter feature matrices for:
+#    - Phase 6 (Regression: GPA, exam score prediction)
+#    - Phase 7 (Binary Classification: Early At-Risk identification)
+#    - Phase 8 (Multi-class Classification: Risk tiering, intervention routing)
+#    - Phase 9 (Time-Series & Forecasting: Longitudinal enrollment models)
+#
+# 2. NON-AUTHORITATIVE FOR INSTITUTIONAL ANALYTICS:
+#    Raw placeholder values cannot be reported as official ratings or rankings.
+#
+# 3. DEDICATED RECOMPUTATION MANDATE:
+#    Official values MUST be recomputed from permitted historical/observed inputs
+#    during their designated specialized analytical phases:
+#    - Phase 14: Teacher Effectiveness Analytics (VAM / EVAAS empirical Bayes)
+#    - Phase 15: School Academic Value-Added (hierarchical linear modeling / HLM)
+#    - Phase 16: Multi-Level Institutional Rankings & Tier Allocations
+# =============================================================================
+
+quarantine_registry_version: "1.0.0"
+effective_date: "2026-09-22"
+status: "FROZEN_ACTIVE"
+
+quarantined_features:
+
+  - table: "Fact_School_Year_Metrics"
+    column: "school_academic_value_added"
+    data_type: "REAL"
+    classification:
+      - "raw synthetic placeholder"
+      - "forbidden as student ML predictor"
+      - "non-authoritative for final School Value Added"
+      - "must be recomputed in the dedicated later phase"
+    target_authoritative_phase: "Phase 15 (School Academic Value-Added HLM)"
+    rationale: >
+      Populated in raw synthetic generation as a simple heuristic aggregation
+      (avg_final_gpa - avg_term1_gpa). It is strictly non-causal and contains
+      unadjusted student background selection. Phase 15 will recompute true
+      school value-added using multi-level hierarchical longitudinal models.
+
+  - table: "Fact_School_Year_Metrics"
+    column: "school_performance_index"
+    data_type: "REAL"
+    classification:
+      - "raw synthetic placeholder"
+      - "forbidden as student ML predictor"
+      - "non-authoritative for final School Value Added"
+      - "non-authoritative for final Institutional Ranking"
+      - "must be recomputed in the dedicated later phase"
+    target_authoritative_phase: "Phase 16 (Multi-Level School Rankings)"
+    rationale: >
+      Raw composite weighted heuristic populated for basic database completeness.
+      Must not be used in downstream ML models or public school scorecards.
+      Phase 16 will construct the official index using validated psychometric weights.
+
+  - table: "Fact_School_Year_Metrics"
+    column: "school_performance_tier"
+    data_type: "TEXT"
+    classification:
+      - "raw synthetic placeholder"
+      - "forbidden as student ML predictor"
+      - "non-authoritative for final School Value Added"
+      - "non-authoritative for final Institutional Ranking"
+      - "must be recomputed in the dedicated later phase"
+    target_authoritative_phase: "Phase 16 (Multi-Level School Rankings)"
+    rationale: >
+      Heuristic categorical binning ('A+', 'A', 'B', 'C', 'D') based on raw
+      unadjusted performance index. Forbidden as a target or predictor in
+      student-level machine learning models.
+
+  - table: "Fact_Teacher_Performance"
+    column: "teacher_effectiveness_score"
+    data_type: "REAL"
+    classification:
+      - "raw synthetic placeholder"
+      - "forbidden as student ML predictor"
+      - "non-authoritative for final Teacher Analytics"
+      - "must be recomputed in the dedicated later phase"
+    target_authoritative_phase: "Phase 14 (Teacher Effectiveness Analytics)"
+    rationale: >
+      Linear heuristic combination of pass rate, attendance, and annual average.
+      Contains severe student-ability sorting bias (teachers assigned higher-ability
+      tracks naturally exhibit higher raw scores). Authoritative teacher VAM
+      must be estimated in Phase 14 using student-level fixed/random effects.
+
+  - table: "Fact_Teacher_Performance"
+    column: "student_growth_mean"
+    data_type: "REAL"
+    classification:
+      - "raw synthetic placeholder"
+      - "forbidden as student ML predictor"
+      - "non-authoritative for final Teacher Analytics"
+      - "must be recomputed in the dedicated later phase"
+    target_authoritative_phase: "Phase 14 (Teacher Effectiveness Analytics)"
+    rationale: >
+      Raw term-over-term score differential unadjusted for baseline regression to the
+      mean or curriculum difficulty. Authoritative student growth metrics must be
+      modeled formally in Phase 14.
+
+  - table: "Fact_School_Rankings"
+    column: "ALL_COLUMNS"
+    data_type: "SCHEMA_RESERVED"
+    columns:
+      - "national_rank"
+      - "governorate_rank"
+      - "area_rank"
+      - "score_value"
+    classification:
+      - "raw synthetic placeholder"
+      - "forbidden as student ML predictor"
+      - "must be recomputed in the dedicated later phase"
+    target_authoritative_phase: "Phase 16 (Multi-Level School Rankings)"
+    rationale: >
+      Table physically created in SQLite schema but deliberately maintained at
+      0 rows during Phase 4B. Authoritative ranking matrices will be populated
+      exclusively upon completion of Phase 16 algorithms.
+
+  - table: "Fact_Academic_Records"
+    column: "annual_class_rank"
+    data_type: "INTEGER"
+    classification:
+      - "raw synthetic placeholder"
+      - "forbidden as student ML predictor"
+      - "non-authoritative for institutional ranking"
+      - "must be recomputed in the dedicated later phase"
+    target_authoritative_phase: "Phase 16 (Student and Class Rankings)"
+    rationale: >
+      Reserved analytical column in database schema. Left unpopulated (100% NULL)
+      during Phase 4B to preserve the strict analytics boundary. Official class rankings
+      must be generated in Phase 16.
+
+# =============================================================================
+# ENFORCEMENT PROTOCOL SUMMARY FOR PHASE 5 ETL / FEATURE STORE:
+# When constructing the student-level Feature Store in Phase 5:
+# - `school_academic_value_added`: EXCLUDE
+# - `school_performance_index`: EXCLUDE
+# - `school_performance_tier`: EXCLUDE
+# - `teacher_effectiveness_score`: EXCLUDE
+# - `student_growth_mean` (teacher level): EXCLUDE
+# Any feature pipeline attempting to load these quarantined fields must fail
+# validation with a QuarantinedFeatureException.
+# =============================================================================

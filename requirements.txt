@@ -1,0 +1,25 @@
+# Intelligent Educational Analytics & School Recommendation System
+# Verified Anaconda Base Environment Dependencies
+numpy==2.1.3
+pandas==2.3.3
+scipy==1.16.0
+scikit-learn==1.6.1
+xgboost==3.4.1
+lightgbm==4.7.0
+shap==0.52.0
+imbalanced-learn==0.13.0
+optuna==5.0.0
+matplotlib==3.10.0
+seaborn==0.13.2
+plotly==5.24.1
+fastapi==0.128.0
+uvicorn==0.40.0
+pydantic==2.10.3
+streamlit==1.45.1
+jupyter==1.1.1
+joblib==1.4.2
+pyarrow==19.0.0
+sqlalchemy==2.0.39
+pytest==8.3.4
+statsmodels==0.14.6
+httpx==0.28.1
